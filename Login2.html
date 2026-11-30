@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>Sistema - Login</title>
+ 
+    <style>
+ 
+        /* =========================
+           CONFIGURAÇÕES GERAIS
+        ========================= */
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+ 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+ 
+            background: linear-gradient(135deg, #00825f, #2cbf98, #4edd9a);
+ 
+            transition: 0.3s;
+        }
+ 
+ 
+        /* =========================
+           CONTAINER DO LOGIN
+        ========================= */
+ 
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+ 
+        .login-box {
+            background: white;
+            padding: 35px;
+ 
+            border-radius: 15px;
+ 
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+ 
+            transition: 0.3s;
+        }
+ 
+ 
+        /* =========================
+           CABEÇALHO
+        ========================= */
+ 
+        .logo {
+            width: 70px;
+            height: 70px;
+ 
+            margin: 0 auto 15px;
+ 
+            background: #00825f;
+            color: white;
+ 
+            border-radius: 50%;
+ 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+ 
+            font-size: 28px;
+            font-weight: bold;
+        }
+ 
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+        }
+ 
+        .subtitulo {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+ 
+ 
+        /* =========================
+           CAMPOS
+        ========================= */
+ 
+        .campo {
+            margin-bottom: 20px;
+        }
+ 
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+        }
+ 
+        .input-container {
+            position: relative;
+        }
+ 
+        input {
+            width: 100%;
+ 
+            padding: 13px;
+ 
+            border: 1px solid #ccc;
+            border-radius: 7px;
+ 
+            font-size: 15px;
+ 
+            outline: none;
+ 
+            transition: 0.2s;
+        }
+ 
+        input:focus {
+            border-color: #2cbf98;
+ 
+            box-shadow:
+                0 0 0 3px rgba(123, 44, 191, 0.15);
+        }
+ 
+ 
+        /* =========================
+           BOTÃO MOSTRAR SENHA
+        ========================= */
+ 
+        .mostrar-senha {
+            position: absolute;
+ 
+            right: 10px;
+            top: 50%;
+ 
+            transform: translateY(-50%);
+ 
+            border: none;
+            background: transparent;
+ 
+            cursor: pointer;
+ 
+            font-size: 18px;
+        }
+ 
+ 
+        /* =========================
+           OPÇÕES
+        ========================= */
+ 
+        .opcoes {
+            display: flex;
+ 
+            justify-content: space-between;
+            align-items: center;
+ 
+            margin-bottom: 20px;
+ 
+            font-size: 14px;
+        }
+ 
+        .lembrar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+ 
+        .lembrar input {
+            width: auto;
+        }
+ 
+        .esqueci {
+            color: #00825f;
+            cursor: pointer;
+            text-decoration: none;
+        }
+ 
+        .esqueci:hover {
+            text-decoration: underline;
+        }
+ 
+ 
+        /* =========================
+           BOTÕES
+        ========================= */
+ 
+        .btn-login {
+            width: 100%;
+ 
+            padding: 13px;
+ 
+            border: none;
+            border-radius: 7px;
+ 
+            background: #00825f;
+            color: white;
+ 
+            font-size: 16px;
+            font-weight: bold;
+ 
+            cursor: pointer;
+ 
+            transition: 0.2s;
+        }
+ 
+        .btn-login:hover {
+            background: #2cbf98;
+            transform: translateY(-1px);
+        }
+ 
+        .btn-login:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+ 
+        .btn-limpar {
+            width: 100%;
+ 
+            margin-top: 10px;
+            padding: 11px;
+ 
+            background: transparent;
+ 
+            border: 1px solid #ccc;
+            border-radius: 7px;
+ 
+            cursor: pointer;
+        }
+ 
+ 
+        /* =========================
+           MENSAGEM
+        ========================= */
+ 
+        #mensagem {
+            text-align: center;
+ 
+            margin-top: 18px;
+ 
+            font-weight: bold;
+ 
+            min-height: 20px;
+        }
+ 
+        .sucesso {
+            color: green;
+        }
+ 
+        .erro {
+            color: #d00000;
+        }
+ 
+        .aviso {
+            color: #d97706;
+        }
+ 
+ 
+        /* =========================
+           CAPS LOCK
+        ========================= */
+ 
+        #capslock {
+            display: none;
+ 
+            color: #d97706;
+ 
+            font-size: 13px;
+ 
+            margin-top: 5px;
+        }
+ 
+ 
+        /* =========================
+           RODAPÉ
+        ========================= */
+ 
+        .rodape {
+            text-align: center;
+ 
+            margin-top: 25px;
+ 
+            color: #777;
+ 
+            font-size: 13px;
+        }
+ 
+ 
+        /* =========================
+           TEMA ESCURO
+        ========================= */
+ 
+        .tema {
+            position: fixed;
+ 
+            top: 20px;
+            right: 20px;
+ 
+            border: none;
+ 
+            background: white;
+ 
+            padding: 10px 15px;
+ 
+            border-radius: 20px;
+ 
+            cursor: pointer;
+ 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+ 
+        body.dark {
+            background: #121212;
+        }
+ 
+        body.dark .login-box {
+            background: #1f1f1f;
+            color: white;
+        }
+ 
+        body.dark h1,
+        body.dark label {
+            color: white;
+        }
+ 
+        body.dark .subtitulo,
+        body.dark .rodape {
+            color: #bbb;
+        }
+ 
+        body.dark input {
+            background: #2b2b2b;
+            color: white;
+            border-color: #555;
+        }
+ 
+        body.dark .btn-limpar {
+            color: white;
+            border-color: #555;
+        }
+ 
+ 
+        /* =========================
+           MODAL
+        ========================= */
+ 
+        .modal {
+            display: none;
+ 
+            position: fixed;
+ 
+            inset: 0;
+ 
+            background: rgba(0,0,0,0.6);
+ 
+            justify-content: center;
+            align-items: center;
+ 
+            padding: 20px;
+        }
+ 
+        .modal-conteudo {
+            background: white;
+ 
+            width: 100%;
+            max-width: 400px;
+ 
+            padding: 30px;
+ 
+            border-radius: 12px;
+ 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+ 
+        .modal-conteudo h2 {
+            margin-bottom: 15px;
+        }
+ 
+        .modal-conteudo p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+ 
+        .modal-botoes {
+            display: flex;
+ 
+            gap: 10px;
+ 
+            margin-top: 15px;
+        }
+ 
+        .modal-botoes button {
+            flex: 1;
+ 
+            padding: 11px;
+ 
+            border: none;
+ 
+            border-radius: 6px;
+ 
+            cursor: pointer;
+        }
+ 
+        .btn-enviar {
+            background: #4b0082;
+            color: white;
+        }
+ 
+        .btn-cancelar {
+            background: #ddd;
+        }
+ 
+ 
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
+ 
+        @media (max-width: 500px) {
+ 
+            .login-box {
+                padding: 25px 20px;
+            }
+ 
+            .opcoes {
+                flex-direction: column;
+ 
+                gap: 12px;
+ 
+                align-items: flex-start;
+            }
+        }
+ 
+    </style>
+ 
+</head>
+ 
+ 
+<body>
+ 
+    <!-- BOTÃO DE TEMA -->
+ 
+    <button class="tema" onclick="alternarTema()">
+         Tema
+    </button>
+ 
+ 
+    <!-- LOGIN -->
+ 
+    <div class="login-container">
+ 
+        <div class="login-box">
+ 
+            <div class="logo">
+               
+            </div>
+ 
+            <h1>Bem-vindo!</h1>
+ 
+            <p class="subtitulo">
+                Entre na sua conta para continuar
+            </p>
+ 
+ 
+            <!-- USUÁRIO -->
+ 
+            <div class="campo">
+ 
+                <label for="usuario">
+                    Usuário
+                </label>
+ 
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Digite seu usuário"
+                    autocomplete="username"
+                >
+ 
+            </div>
+ 
+ 
+            <!-- SENHA -->
+ 
+            <div class="campo">
+ 
+                <label for="senha">
+                    Senha
+                </label>
+ 
+                <div class="input-container">
+ 
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                    >
+ 
+                    <button
+                        class="mostrar-senha"
+                        onclick="mostrarSenha()"
+                        type="button"
+                    >
+                       
+                    </button>
+ 
+                </div>
+ 
+                <div id="capslock">
+                    Caps Lock está ativado
+                </div>
+ 
+            </div>
+ 
+ 
+            <!-- OPÇÕES -->
+ 
+            <div class="opcoes">
+ 
+                <label class="lembrar">
+ 
+                    <input
+                        type="checkbox"
+                        id="lembrar"
+                    >
+ 
+                    Lembrar usuário
+ 
+                </label>
+ 
+ 
+                <a
+                    class="esqueci"
+                    onclick="abrirModal()"
+                >
+                    Esqueci minha senha
+                </a>
+ 
+            </div>
+ 
+ 
+            <!-- BOTÃO LOGIN -->
+ 
+            <button
+                class="btn-login"
+                id="btnLogin"
+                onclick="fazerLogin()"
+                
+            >
+            <script>
+ 
+        function fazerLogin() {
+ 
+            let usuario = document.getElementById("usuario").value;
+            let senha = document.getElementById("senha").value;
+ 
+            if (usuario === "Paulão da Massa" && senha === "1234") {
+ 
+                document.getElementById("mensagem").innerHTML =
+                    "Login realizado com sucesso!";
+ 
+                document.getElementById("mensagem").style.color = "green";
+ 
+            } else {
+ 
+                document.getElementById("mensagem").innerHTML =
+                    "Usuário ou senha incorretos!";
+ 
+                document.getElementById("mensagem").style.color = "red";
+            }
+        }
+ 
+    </script>
+                Entrar
+            </button>
+ 
+ 
+            <!-- BOTÃO LIMPAR -->
+ 
+            <button
+                class="btn-limpar"
+                onclick="limparCampos()"
+            >
+
+            <script>
+                function limparCampos(){
+                    document.getElementById("usuario").value = ""
+                    document.getElementById("senha").value = ""
+
+                }
+            </script>
+                Limpar
+            </button>
+ 
+ 
+            <!-- MENSAGEM -->
+ 
+            <p id="mensagem"></p>
+ 
+ 
+            <div class="rodape">
+                © 2026 - Sistema de Login
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+ 
+    <!-- MODAL RECUPERAÇÃO DE SENHA -->
+ 
+    <div
+        class="modal"
+        id="modal"
+    >
+ 
+        <div class="modal-conteudo">
+ 
+            <h2>Recuperar senha</h2>
+ 
+            <p>
+                Digite seu e-mail para receber as instruções
+                de recuperação.
+            </p>
+ 
+            <input
+                type="email"
+                id="emailRecuperacao"
+                placeholder="seuemail@email.com"
+            >
+ 
+            <div class="modal-botoes">
+
+                <button
+                    class="btn-enviar"
+                    onclick="enviarRecuperacao()"
+                >
+                    Enviar
+                </button>
+ 
+                <button
+                    class="btn-cancelar"
+                    onclick="fecharModal()"
+                >
+                    Cancelar
+                </button>
+            </div>
+
+            
+            
+
+            
